@@ -1,0 +1,25 @@
+[package]
+name = "castle-fight"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A 3D Castle Fight-inspired strategy game on Bevy with runtime WoW 1.12.1 assets"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy.workspace = true
+benilla-assets.workspace = true
+benilla-formats.workspace = true
+benilla-world.workspace = true
+clap.workspace = true
+ron.workspace = true
+serde.workspace = true
+
+
+
+
+
+
+

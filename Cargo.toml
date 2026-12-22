@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "vendor/benilla/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+# Bevy systems declare their dependencies in parameter lists.
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+
+[workspace.dependencies]
+anyhow = "1.0.102"
+bevy = { version = "0.18.1", default-features = false, features = [
+    "default_app",
+    "default_font",
+    "default_platform",
+    "2d_bevy_render",
+    "3d_bevy_render",
+    "ui_api",
+    "ui_bevy_render",
+    "scene",
+    "picking",
+] }
+clap = { version = "4.6.1", features = ["derive"] }
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+wgpu = "27"
+
+# Vendored from azeroth-survivors-re (MIT OR Apache-2.0, Copyright (c) 2026 Sam).
+# `default-features = false` avoids the `dev` feature baking a source-tree path into binaries.
+benilla-assets = { path = "vendor/benilla/benilla-assets", default-features = false }
+benilla-bytes = { path = "vendor/benilla/benilla-bytes" }
+benilla-formats = { path = "vendor/benilla/benilla-formats", default-features = false }
+benilla-world = { path = "vendor/benilla/benilla-world", default-features = false }
+
+# Dependencies at opt-level 3 in dev: at opt-level 0, collision code drops a run to <1 fps.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+# GNU debug info for the full Bevy dependency graph embeds >2 GiB in the PE, which Windows
+# refuses to load. Keep the dev binary loadable; use a release build if symbols are needed.
+debug = 0

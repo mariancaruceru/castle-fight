@@ -1,0 +1,5 @@
+[toolchain]
+# GNU host: MSYS2's mingw-w64-gcc supplies the linker on this Windows machine.
+# With Visual Studio Build Tools installed, 1.98.1-x86_64-pc-windows-msvc also works.
+channel = "1.98.1-x86_64-pc-windows-gnu"
+components = ["clippy", "rustfmt"]
